@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>3D Plotter with Pyodide</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js"></script>
+</head>
+<body>
+    <h1>3D Plotter</h1>
+    <div id="plot" style="width:700px;height:700px;"></div>
+    <button onclick="plotPython()">Plot Random 3D Data</button>
+
+    <script>
+        let pyodideReadyPromise = loadPyodide();
+
+        async function plotPython() {
+            let pyodide = await pyodideReadyPromise;
+
+            // Python code to generate 3D data
+            let pythonCode = `
+import numpy as np
+x = np.random.rand(50)
+y = np.random.rand(50)
+z = np.random.rand(50)
+import json
+json.dumps({'x': x.tolist(), 'y': y.tolist(), 'z': z.tolist()})
+`;
+
+            let result = await pyodide.runPythonAsync(pythonCode);
+            let data = JSON.parse(result);
+
+            Plotly.newPlot('plot', [{
+                x: data.x,
+                y: data.y,
+                z: data.z,
+                mode: 'markers+lines',
+                type: 'scatter3d'
+            }]);
+        }
+    </script>
+</body>
+</html>
