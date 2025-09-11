@@ -35,10 +35,10 @@
       pyodide.globals.set("vel", vel_val);
 
       // Run Python
-      let energy = await pyodide.runPythonAsync("0.5 * vel ** 2 - 398600/pos");
+      let Energy = await pyodide.runPythonAsync("0.5 * vel ** 2 - 398600/pos");
 
       // Show result on page
-      document.getElementById("energy").textContent = energy;
+      document.getElementById("Energy").textContent = Energy;
     });
   </script>
 </body>
