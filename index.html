@@ -9,11 +9,12 @@
   <h1>Square a Number with Python</h1>
 
   <!-- User input -->
-  <input type="number" id="num" placeholder="Enter a number">
+  <input type="number" id="pos" placeholder="Enter the position">
+  <input type="number" id="vel" placeholder="Enter the velocity">
   <button id="runBtn">Run</button>
 
   <!-- Result -->
-  <p>Result: <span id="result"></span></p>
+  <p>Energy: <span id="Energy"></span></p>
 
   <script>
     let pyodide;
@@ -26,16 +27,18 @@
 
     // Attach Run button
     document.getElementById("runBtn").addEventListener("click", async () => {
-      let value = Number(document.getElementById("num").value);
+      let value = Number(document.getElementById("pos").value);
+      let value = Number(document.getElementById("vel").value);
 
       // Pass JS variable -> Python
-      pyodide.globals.set("x", value);
+      pyodide.globals.set("pos", value);
+      pyodide.globals.set("vel", value);
 
       // Run Python
-      let result = await pyodide.runPythonAsync("x ** 2");
+      let result = await pyodide.runPythonAsync("0.5 * vel ** 2 - 398600/pos");
 
       // Show result on page
-      document.getElementById("result").textContent = result;
+      document.getElementById("energy").textContent = energy;
     });
   </script>
 </body>
