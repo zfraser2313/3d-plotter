@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+  <h2>Two-Body Orbit Propagation (JS)</h2>
+  <div id="plot"></div>
+
+  <script>
+    // Gravitational parameter (Earth)
+    const mu = 398600.4418;
+
+    // Initial state [x,y,z,vx,vy,vz]
+    let state = [7000, 0, 0, 0, 7.5, 0];
+
+    // Simulation parameters
+    let dt = 10; // seconds
+    let tf = 6000;
+    let steps = Math.floor(tf / dt);
+
+    // Storage for plotting
+    let xs = [], ys = [], zs = [];
+
+    // Function: two-body ODEs
+    function twoBodyODE(x) {
+      let r = x.slice(0,3);
+      let v = x.slice(3,6);
+      let rNorm = Math.hypot(r[0], r[1], r[2]);
+
+      let ax = -mu * r[0] / (rNorm**3);
+      let ay = -mu * r[1] / (rNorm**3);
+      let az = -mu * r[2] / (rNorm**3);
+
+      return [v[0], v[1], v[2], ax, ay, az];
+    }
+
+    // Runge-Kutta 4 integrator
+    function rk4Step(x, dt) {
+      let k1 = twoBodyODE(x);
+      let k2 = twoBodyODE(x.map((xi,i)=>xi+0.5*dt*k1[i]));
+      let k3 = twoBodyODE(x.map((xi,i)=>xi+0.5*dt*k2[i]));
+      let k4 = twoBodyODE(x.map((xi,i)=>xi+dt*k3[i]));
+      return x.map((xi,i)=>xi + dt/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]));
+    }
+
+    // Propagate
+    for (let i=0; i<steps; i++) {
+      xs.push(state[0]);
+      ys.push(state[1]);
+      zs.push(state[2]);
+      state = rk4Step(state, dt);
+    }
+
+    // Plot trajectory
+    Plotly.newPlot("plot", [{
+      type: "scatter3d",
+      mode: "lines",
+      x: xs, y: ys, z: zs,
+      line: { width: 2 }
+    }], {
+      margin: {l:0,r:0,b:0,t:0},
+      scene: {aspectmode: "data"}
+    });
+  </script>
+</body>
+</html>
