@@ -9,12 +9,12 @@
   <h1>Calculate Orbital Energy</h1>
 
   <!-- User input -->
-  <input type="number" id="pos" placeholder="Enter the position">
-  <input type="number" id="vel" placeholder="Enter the velocity">
+  <input type="number" id="pos" placeholder="Enter the position (km)">
+  <input type="number" id="vel" placeholder="Enter the velocity (km/s)">
   <button id="runBtn">Run</button>
 
   <!-- Result -->
-  <p>Energy: <span id="Energy"></span></p>
+  <p>Energy: <span id="energy"></span></p>
 
   <script>
     let pyodide;
@@ -27,18 +27,18 @@
 
     // Attach Run button
     document.getElementById("runBtn").addEventListener("click", async () => {
-      let pos_val = Number(document.getElementById("pos").value);
-      let Vel_val = Number(document.getElementById("vel").value);
+      let posVal = Number(document.getElementById("pos").value);
+      let velVal = Number(document.getElementById("vel").value);
 
-      // Pass JS variable -> Python
-      pyodide.globals.set("pos", pos_val);
-      pyodide.globals.set("vel", vel_val);
+      // Pass JS variables -> Python
+      pyodide.globals.set("pos", posVal);
+      pyodide.globals.set("vel", velVal);
 
       // Run Python
-      let Energy = await pyodide.runPythonAsync("0.5 * vel ** 2 - 398600/pos");
+      let result = await pyodide.runPythonAsync("0.5 * vel ** 2 - 398600 / pos");
 
       // Show result on page
-      document.getElementById("Energy").textContent = Energy;
+      document.getElementById("energy").textContent = result;
     });
   </script>
 </body>
