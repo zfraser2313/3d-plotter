@@ -1,46 +1,112 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Pyodide Input Example</title>
-  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
+  <title>Virtual Trebuchet 2.0</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
-  <h1>Calculate Orbital Energy</h1>
-  <a href="TwoBody.html">Two-Body Orbit Simulation</a>
+  <header>
+    <h1>Virtual Trebuchet 2.0</h1>
+    <p class="subtitle">A Web-Based Trebuchet Simulator</p>
+    <nav>
+      <ul>
+        <li><a href="#">Documentation</a></li>
+        <li><a href="#">User Projects</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <!-- User input -->
-  <input type="number" id="pos" placeholder="Enter the position (km)">
-  <input type="number" id="vel" placeholder="Enter the velocity (km/s)">
-  <button id="runBtn">Run</button>
+  <main class="container">
+    <section class="inputs">
+      <form id="trebuchet-form">
+        <fieldset>
+          <legend>Trebuchet Arms & Sling</legend>
+          <label>Length of Short Arm:
+            <input type="number" step="0.1"> ft
+          </label>
+          <label>Length of Long Arm:
+            <input type="number" step="0.1"> ft
+          </label>
+          <label>Length of Sling:
+            <input type="number" step="0.1"> ft
+          </label>
+          <label>Height of Pivot:
+            <input type="number" step="0.1"> ft
+          </label>
+        </fieldset>
 
-  <!-- Result -->
-  <p>Energy: <span id="energy"></span></p>
+        <fieldset>
+          <legend>Mass & Inertia</legend>
+          <label>Mass of Arm:
+            <input type="number" step="0.1"> lb
+          </label>
+          <label>Mass of Weight:
+            <input type="number" step="0.1"> lb
+          </label>
+        </fieldset>
 
-  <script>
-    let pyodide;
+        <fieldset>
+          <legend>Projectile</legend>
+          <label>Type:
+            <select>
+              <option>Baseball</option>
+              <option>Golf Ball</option>
+              <option>Pumpkin</option>
+              <option>Cow</option>
+              <option>Custom</option>
+            </select>
+          </label>
+          <label>Diameter:
+            <input type="number" step="0.01"> ft
+          </label>
+        </fieldset>
 
-    // Load Pyodide first
-    async function init() {
-      pyodide = await loadPyodide();
-    }
-    init();
+        <fieldset>
+          <legend>Other Settings</legend>
+          <label>Release Angle:
+            <input type="number" step="0.1"> °
+          </label>
+          <label>Wind Speed:
+            <input type="number" step="0.1"> ft/s
+          </label>
+        </fieldset>
 
-    // Attach Run button
-    document.getElementById("runBtn").addEventListener("click", async () => {
-      let posVal = Number(document.getElementById("pos").value);
-      let velVal = Number(document.getElementById("vel").value);
+        <div class="actions">
+          <label>Play Speed:
+            <select>
+              <option>0.5×</option>
+              <option selected>1×</option>
+              <option>2×</option>
+            </select>
+          </label>
+          <button type="button" id="simulate-btn">Simulate</button>
+        </div>
+      </form>
+    </section>
 
-      // Pass JS variables -> Python
-      pyodide.globals.set("pos", posVal);
-      pyodide.globals.set("vel", velVal);
+    <section class="description">
+      <h2>Welcome to Virtual Trebuchet 2.0</h2>
+      <p>
+        VirtualTrebuchet is a web-based trebuchet simulator that allows you to
+        quickly evaluate different trebuchet configurations.
+      </p>
+      <ol>
+        <li>Enter the parameters of your trebuchet in the input boxes.</li>
+        <li>Press the "Simulate" button located under the inputs.</li>
+        <li>Watch your trebuchet go!</li>
+      </ol>
+      <p>
+        Any questions? Read the <a href="#">documentation</a> or
+        <a href="#">contact us</a>.
+      </p>
+    </section>
+  </main>
 
-      // Run Python
-      let result = await pyodide.runPythonAsync("0.5 * vel ** 2 - 398600 / pos");
-
-      // Show result on page
-      document.getElementById("energy").textContent = result;
-    });
-  </script>
+  <footer>
+    <p>&copy; 2025 Virtual Trebuchet Simulator</p>
+  </footer>
 </body>
 </html>
