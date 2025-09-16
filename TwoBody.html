@@ -1,68 +1,149 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
-</head>
-<body>
-  <h2>Two-Body Orbit Propagation (JS)</h2>
-  <a href="index.html">⬅ Back to Home</a>
-  <div id="plot"></div>
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-  <script>
-    // Gravitational parameter (Earth)
-    const mu = 398600.4418;
+/* Body & fonts */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f5f5f5;
+  color: #222;
+  line-height: 1.6;
+}
 
-    // Initial state [x,y,z,vx,vy,vz]
-    let state = [7000, 0, 0, 0, 7.5, 0];
+/* Header */
+header {
+  text-align: center;
+  padding: 20px;
+  background: #003366;
+  color: white;
+}
 
-    // Simulation parameters
-    let dt = 10; // seconds
-    let tf = 6000;
-    let steps = Math.floor(tf / dt);
+header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 5px;
+}
 
-    // Storage for plotting
-    let xs = [], ys = [], zs = [];
+header .subtitle {
+  font-size: 1rem;
+  margin-bottom: 15px;
+  font-style: italic;
+  color: #cce0ff;
+}
 
-    // Function: two-body ODEs
-    function twoBodyODE(x) {
-      let r = x.slice(0,3);
-      let v = x.slice(3,6);
-      let rNorm = Math.hypot(r[0], r[1], r[2]);
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
 
-      let ax = -mu * r[0] / (rNorm**3);
-      let ay = -mu * r[1] / (rNorm**3);
-      let az = -mu * r[2] / (rNorm**3);
+nav a {
+  color: #ffdd55;
+  text-decoration: none;
+  font-weight: bold;
+}
 
-      return [v[0], v[1], v[2], ax, ay, az];
-    }
+nav a:hover {
+  text-decoration: underline;
+}
 
-    // Runge-Kutta 4 integrator
-    function rk4Step(x, dt) {
-      let k1 = twoBodyODE(x);
-      let k2 = twoBodyODE(x.map((xi,i)=>xi+0.5*dt*k1[i]));
-      let k3 = twoBodyODE(x.map((xi,i)=>xi+0.5*dt*k2[i]));
-      let k4 = twoBodyODE(x.map((xi,i)=>xi+dt*k3[i]));
-      return x.map((xi,i)=>xi + dt/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]));
-    }
+/* Layout */
+.container {
+  display: flex;
+  gap: 30px;
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
 
-    // Propagate
-    for (let i=0; i<steps; i++) {
-      xs.push(state[0]);
-      ys.push(state[1]);
-      zs.push(state[2]);
-      state = rk4Step(state, dt);
-    }
+/* Inputs section */
+.inputs {
+  flex: 1;
+  background: white;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
 
-    // Plot trajectory
-    Plotly.newPlot("plot", [{
-      type: "scatter3d",
-      mode: "lines",
-      x: xs, y: ys, z: zs,
-      line: { width: 2 }
-    }], {
-      margin: {l:0,r:0,b:0,t:0},
-      scene: {aspectmode: "data"}
-    });
-  </script>
-</body>
-</html>
+.inputs fieldset {
+  border: 1px solid #ccc;
+  margin-bottom: 20px;
+  padding: 15px;
+  border-radius: 4px;
+}
+
+.inputs legend {
+  font-weight: bold;
+  padding: 0 6px;
+}
+
+.inputs label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.inputs input,
+.inputs select {
+  margin-left: 10px;
+  padding: 4px;
+}
+
+/* Actions */
+.actions {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.actions button {
+  padding: 8px 16px;
+  background: #0066cc;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.actions button:hover {
+  background: #004c99;
+}
+
+/* Description section */
+.description {
+  flex: 1;
+  background: white;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.description h2 {
+  margin-bottom: 15px;
+  color: #003366;
+}
+
+.description p,
+.description ol {
+  margin-bottom: 15px;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #003366;
+  color: white;
+  margin-top: 40px;
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .container {
+    flex-direction: column;
+  }
+}
